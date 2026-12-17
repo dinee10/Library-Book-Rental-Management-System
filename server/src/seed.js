@@ -8,6 +8,7 @@ import Order from './models/Order.js';
 import { uploadBuffer } from './utils/gridfs.js';
 import books from './data/books.js';
 
+
 const COLORS = ['#1d3557', '#6d597a', '#2a6f4e', '#9c3d54', '#b5651d', '#264653', '#5c4033', '#3d405b'];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -24,6 +25,7 @@ function wrap(text, max) {
   if (line) lines.push(line);
   return lines.slice(0, 6);
 }
+
 
 // Simple generated cover (SVG) so the seeded books have real images stored in GridFS
 function makeCover(book, index) {

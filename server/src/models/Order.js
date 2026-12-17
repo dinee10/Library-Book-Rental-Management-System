@@ -21,11 +21,13 @@ const orderSchema = new mongoose.Schema(
         feePerBook: Number,
       },
     ],
+
     orderDate: { type: Date, default: Date.now },
     dueDate: { type: Date, required: true },
     totalFee: { type: Number, required: true },
     status: { type: String, enum: ['active', 'returned'], default: 'active' },
   },
+  
   { timestamps: true }
 );
 

@@ -2,12 +2,14 @@ import { Readable } from 'stream';
 import mongoose from 'mongoose';
 import { getBucket } from '../config/db.js';
 
+
 export function uploadBuffer(buffer, filename, contentType) {
   return new Promise((resolve, reject) => {
     const up = getBucket().openUploadStream(filename, { contentType, metadata: { contentType } });
     Readable.from(buffer).pipe(up).on('error', reject).on('finish', () => resolve(up.id));
   });
 }
+
 
 export async function deleteFile(id) {
   if (!id) return;
@@ -18,10 +20,12 @@ export async function deleteFile(id) {
   }
 }
 
+
 export async function findFile(id) {
   const files = await getBucket().find({ _id: new mongoose.Types.ObjectId(id) }).toArray();
   return files[0] || null;
 }
+
 
 const EXT_TYPES = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' };
 
