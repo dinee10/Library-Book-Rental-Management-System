@@ -5,17 +5,14 @@ A full-stack Library and Book Rental Management System developed using the MERN 
 ## Technologies Used
 
 ### Frontend
-- React.js
-- JavaScript
-- HTML5
-- CSS3
+- React.js (Vite), React Router, Axios
+- JavaScript, HTML5, CSS3
 
 ### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- GridFS (book cover image storage)
+- Node.js, Express.js
+- MongoDB with Mongoose
+- GridFS and Multer (book cover images stored in MongoDB)
+- JWT and bcrypt (authentication)
 - Nodemailer (email notifications)
 
 ### Development Tools
@@ -79,7 +76,7 @@ git clone YOUR_GITHUB_REPOSITORY_URL
 Navigate to the project folder:
 
 ```bash
-cd Library-Book-Rental
+cd Library-Book-Rental-Management-System
 ```
 
 ### 2. Backend Setup
